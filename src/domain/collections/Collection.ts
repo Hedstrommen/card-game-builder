@@ -33,6 +33,10 @@ export class Collection {
     details: CollectionDetails,
     timestamp: IsoDateString,
   ): Collection {
+    if (details.parentCollectionId === id) {
+      throw new DomainValidationError('A collection cannot be its own parent.');
+    }
+
     return new Collection({
       id: requireEntityId(id, 'Collection id'),
       name: requireNonEmptyText(details.name, 'Collection name', 80),
@@ -56,10 +60,6 @@ export class Collection {
       },
       snapshot.createdAt,
     );
-
-    if (snapshot.parentCollectionId === snapshot.id) {
-      throw new DomainValidationError('A collection cannot be its own parent.');
-    }
 
     collection.state.cardIds = [...new Set(snapshot.cardIds)];
     collection.state.updatedAt = snapshot.updatedAt;
