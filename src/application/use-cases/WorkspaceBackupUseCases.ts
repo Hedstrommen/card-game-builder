@@ -101,6 +101,23 @@ export class ImportWorkspace {
         );
       }
 
+      const visitedCollectionIds = new Set<string>([collection.id]);
+      let parentCollectionId = collection.parentCollectionId;
+
+      while (parentCollectionId) {
+        if (visitedCollectionIds.has(parentCollectionId)) {
+          throw new ApplicationError(
+            'The collection hierarchy contains a cycle.',
+            'invalid_backup',
+          );
+        }
+
+        visitedCollectionIds.add(parentCollectionId);
+        parentCollectionId = workspace.collections.find(
+          (candidate) => candidate.id === parentCollectionId,
+        )?.parentCollectionId ?? null;
+      }
+
       for (const cardId of collection.cardIds) {
         if (!cardIds.has(cardId)) {
           throw new ApplicationError(
