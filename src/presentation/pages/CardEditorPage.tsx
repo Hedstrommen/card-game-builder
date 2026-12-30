@@ -100,14 +100,21 @@ export function CardEditorPage({ cardId }: CardEditorPageProps) {
 
     try {
       if (isTemplateChanged) {
-        await application.assignTemplateToCard(card.id, selectedTemplateId);
+        await application.assignTemplateToCard(
+          card.id,
+          selectedTemplateId,
+          {
+            name: cardName,
+            fieldValues: normalizedFieldValues,
+          },
+        );
+      } else {
+        await application.updateCard({
+          cardId: card.id,
+          name: cardName,
+          fieldValues: normalizedFieldValues,
+        });
       }
-
-      await application.updateCard({
-        cardId: card.id,
-        name: cardName,
-        fieldValues: normalizedFieldValues,
-      });
       await refreshWorkspace();
       showToast(`“${cardName}” was saved.`);
     } catch (error) {
@@ -131,12 +138,14 @@ export function CardEditorPage({ cardId }: CardEditorPageProps) {
           fieldValues[field.key] ?? field.defaultValue,
         ]),
       );
-      await application.assignTemplateToCard(card.id, originalTemplate.id);
-      await application.updateCard({
-        cardId: card.id,
-        name: cardName,
-        fieldValues: updatedFieldValues,
-      });
+      await application.assignTemplateToCard(
+        card.id,
+        originalTemplate.id,
+        {
+          name: cardName,
+          fieldValues: updatedFieldValues,
+        },
+      );
       await refreshWorkspace();
       showToast(`“${card.name}” now uses template v${currentVersion.versionNumber}.`);
     } catch (error) {

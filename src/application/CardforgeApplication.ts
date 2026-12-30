@@ -15,6 +15,7 @@ import {
   DeleteCard,
   DuplicateCard,
   UpdateCard,
+  type CardTemplateAssignment,
   type CreateCardInput,
   type UpdateCardInput,
 } from './use-cases/CardUseCases';
@@ -181,8 +182,12 @@ export class CardforgeApplication implements ApplicationContract {
     return this.updateCardUseCase.execute(input);
   }
 
-  assignTemplateToCard(cardId: EntityId, templateId: EntityId) {
-    return this.assignTemplateToCardUseCase.execute(cardId, templateId);
+  assignTemplateToCard(
+    cardId: EntityId,
+    templateId: EntityId,
+    assignment: CardTemplateAssignment = {},
+  ) {
+    return this.assignTemplateToCardUseCase.execute(cardId, templateId, assignment);
   }
 
   duplicateCard(cardId: EntityId) {

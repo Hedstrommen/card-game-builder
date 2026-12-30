@@ -7,6 +7,7 @@ import type { EntityId } from '../domain/shared/DomainPrimitives';
 import type { CardTemplateSnapshot } from '../domain/templates/CardTemplate';
 import type { WorkspaceDto } from './WorkspaceDto';
 import type {
+  CardTemplateAssignment,
   CreateCardInput,
   UpdateCardInput,
 } from './use-cases/CardUseCases';
@@ -41,6 +42,7 @@ export interface CardforgeApplication {
   assignTemplateToCard(
     cardId: EntityId,
     templateId: EntityId,
+    assignment?: CardTemplateAssignment,
   ): Promise<CardSnapshot>;
   duplicateCard(cardId: EntityId): Promise<CardSnapshot>;
   deleteCard(cardId: EntityId): Promise<void>;

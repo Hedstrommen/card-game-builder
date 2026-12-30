@@ -25,6 +25,11 @@ export interface UpdateCardInput {
   fieldValues: CardFieldValues;
 }
 
+export interface CardTemplateAssignment {
+  name?: string;
+  fieldValues?: CardFieldValues;
+}
+
 export class CreateCard {
   constructor(
     private readonly cardRepository: CardRepository,
@@ -138,6 +143,7 @@ export class AssignTemplateToCard {
   async execute(
     cardId: EntityId,
     templateId: EntityId,
+    assignment: CardTemplateAssignment = {},
   ): Promise<CardSnapshot> {
     const [card, template] = await Promise.all([
       this.cardRepository.findById(cardId),
@@ -152,7 +158,17 @@ export class AssignTemplateToCard {
       throw new ApplicationError('The template was not found.', 'not_found');
     }
 
-    card.applyTemplate(template, this.clock.now());
+    const changedAt = this.clock.now();
+    card.applyTemplate(template, changedAt);
+
+    if (assignment.name !== undefined || assignment.fieldValues !== undefined) {
+      card.updateDetails(
+        assignment.name ?? card.name,
+        assignment.fieldValues ?? { ...card.fieldValues },
+        changedAt,
+      );
+    }
+
     const validationErrors = findCardValidationErrors(
       card.name,
       card.fieldValues,
