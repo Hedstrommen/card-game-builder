@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  AssignTemplateToCard,
   CreateCard,
   DeleteCard,
   DuplicateCard,
@@ -149,6 +150,55 @@ describe('card application use cases', () => {
     expect(cardRepository.listSnapshots().every(
       (card) => card.templateVersionId === 'template-asset-version-1',
     )).toBe(true);
+  });
+
+  it('validates current draft values when assigning a new template version', async () => {
+    const templateRepository = new InMemoryCardTemplateRepository([
+      createTestTemplateSnapshot(),
+    ]);
+    const cardRepository = new InMemoryCardRepository([createTestCardSnapshot()]);
+    const template = await templateRepository.findById('template-asset');
+    template!.createVersion(
+      'template-asset-version-2',
+      'Add required note',
+      [
+        ...template!.currentVersion.toSnapshot().fields,
+        createTestField({
+          id: 'field-required-note',
+          key: 'requiredNote',
+          label: 'Required note',
+          type: 'text',
+          required: true,
+        }),
+      ],
+      template!.currentVersion.toSnapshot().layout,
+      TEST_TIMESTAMP,
+    );
+    await templateRepository.save(template!);
+    const assignTemplate = new AssignTemplateToCard(
+      cardRepository,
+      templateRepository,
+      new FixedClock(),
+    );
+
+    const updatedCard = await assignTemplate.execute(
+      'card-test',
+      'template-asset',
+      {
+        name: 'Updated card',
+        fieldValues: {
+          faction: 'Neutral',
+          cost: '1',
+          artwork: '',
+          rules: 'Test rules',
+          requiredNote: 'Filled in the editor',
+        },
+      },
+    );
+
+    expect(updatedCard.name).toBe('Updated card');
+    expect(updatedCard.templateVersionId).toBe('template-asset-version-2');
+    expect(updatedCard.fieldValues.requiredNote).toBe('Filled in the editor');
   });
 
   it('copies collection membership on duplicate and cleans up on delete', async () => {
