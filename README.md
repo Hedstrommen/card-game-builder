@@ -23,7 +23,13 @@ npm install
 npm run dev
 ```
 
-Open the loopback URL printed by Vite. The development and preview servers bind to `127.0.0.1` only.
+Open the loopback URL printed by Vite. The development and preview servers bind to `127.0.0.1` only. The Vite base path is `/card-game-builder/`, matching the project-page deployment.
+
+## GitHub Pages
+
+The `main` branch deploys through `.github/workflows/deploy-pages.yml` to [Cardforge on GitHub Pages](https://hedstrommen.github.io/card-game-builder/). The workflow installs dependencies, runs the tests, builds the static site, and deploys it with GitHub Actions.
+
+The repository’s Pages source must be set to **GitHub Actions**. Hash-based routes work without custom server rewrites. Workspace data remains browser-local and origin-specific, so use JSON backup/restore to move a workspace between local development and the hosted site.
 
 ## Verify
 
