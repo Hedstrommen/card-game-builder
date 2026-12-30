@@ -11,10 +11,10 @@ export type AppRoute =
 
 export function parseRouteHash(hash: string): AppRoute {
   const routeParts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
-  const [page, entityId, search] = routeParts;
+  const [page, entityId] = routeParts;
 
   if (page === 'cards') {
-    return { page: 'cards', search: search ? decodeURIComponent(search) : undefined };
+    return { page: 'cards', search: entityId ? decodeURIComponent(entityId) : undefined };
   }
 
   if (page === 'card-editor' && entityId) {
