@@ -212,7 +212,7 @@ export function createStarterTemplateFields(
       createField({
         key: 'stage',
         label: 'Stage',
-        type: 'number',
+        type: 'text',
         placement: 'header',
         defaultValue: '1a',
       }),
@@ -225,7 +225,7 @@ export function createStarterTemplateFields(
       createField({
         key: 'stage',
         label: 'Stage',
-        type: 'number',
+        type: 'text',
         placement: 'header',
         defaultValue: '1a',
       }),
