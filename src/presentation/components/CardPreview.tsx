@@ -3,6 +3,7 @@ import type { CardFieldValues } from '../../domain/cards/Card';
 import type { CardType } from '../../domain/templates/CardType';
 import type { TemplateFieldSnapshot } from '../../domain/templates/TemplateField';
 import type { TemplateVersionSnapshot } from '../../domain/templates/TemplateVersion';
+import { resolveArtworkUrl } from '../artwork';
 import { getFactionColor } from '../formatters';
 import { Icon } from './Icon';
 
@@ -76,7 +77,7 @@ export function CardPreview({
       </div>
       <div className="card-preview__artwork">
         {artworkUrl ? (
-          <img src={artworkUrl} alt="" />
+          <img src={resolveArtworkUrl(artworkUrl)} alt="" />
         ) : (
           <div className="card-preview__artwork-placeholder">
             <Icon name="image" size={26} />

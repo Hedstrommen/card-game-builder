@@ -25,7 +25,7 @@ describe('card presentation components', () => {
     expect(markup).toContain('Lantern of the Deep');
     expect(markup).toContain('Draw a card.');
     expect(markup).toContain('Seeker');
-    expect(markup).toContain('src="/artwork/lantern.svg"');
+    expect(markup).toContain('src="/card-game-builder/artwork/lantern.svg"');
     expect(markup).toContain('#635bdf');
   });
 
