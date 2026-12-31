@@ -82,7 +82,7 @@
   margin: 0;
   overflow: hidden;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -103,7 +103,7 @@
   gap: 8px;
   padding-top: 9px;
   color: #929aa8;
-  font-size: 8px;
+  font-size: 9px;
   border-top: 1px solid #eff1f4;
 }
 
@@ -521,4 +521,45 @@
 .card-preview--large.card-preview--compact .card-preview__body {
   font-size: 10px;
   line-height: 1.25;
+}
+
+.card-preview--thumbnail .card-preview__type {
+  font-size: clamp(6px, 2.2cqw, 8px);
+}
+
+.card-preview--thumbnail .card-preview__heading h3 {
+  font-size: clamp(11px, 5.7cqw, 20px);
+}
+
+.card-preview--thumbnail .card-preview__heading p {
+  font-size: clamp(7px, 2.8cqw, 10px);
+}
+
+.card-preview--thumbnail .card-preview__stat span {
+  font-size: clamp(6px, 1.9cqw, 8px);
+}
+
+.card-preview--thumbnail .card-preview__stat strong {
+  font-size: clamp(8px, 3.4cqw, 13px);
+}
+
+.card-preview--thumbnail .card-preview__faction {
+  font-size: clamp(6px, 2.2cqw, 8px);
+}
+
+.card-preview--thumbnail .card-preview__body {
+  font-size: clamp(8px, 3cqw, 11px);
+}
+
+.card-preview--thumbnail .card-preview__flavor {
+  font-size: clamp(7px, 2.7cqw, 10px);
+}
+
+.card-preview--thumbnail .card-preview__body-field strong {
+  font-size: clamp(6px, 2.3cqw, 8px);
+}
+
+.card-preview--thumbnail .card-preview__footer,
+.card-preview--thumbnail .card-preview__artwork-placeholder {
+  font-size: clamp(6px, 2.4cqw, 9px);
 }
