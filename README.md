@@ -10,7 +10,7 @@ The included starter workspace and artwork are original. Cardforge is not affili
 - **Templates:** define dynamic fields, input types, placement, defaults, required values, colors, artwork shapes, alignment, and text density.
 - **Version history:** save immutable versions, preview older versions, and restore them as new versions without erasing history.
 - **Bulk updates:** explicitly apply a saved template to every card of its type. Compatible field values are preserved and new fields receive their defaults.
-- **Cards:** create cards from templates, edit dynamic fields with a live preview, reassign templates, duplicate cards, manage memberships, and print individual cards.
+- **Cards:** create cards with dynamic fields and a live preview, edit them later, reassign templates, duplicate cards, manage memberships, and print individual cards. Creation offers side-by-side desktop previews and a mobile Details/Live preview toggle.
 - **Overview and navigation:** monitor workspace health, filter the card library, browse collection hierarchies, and move between tools on desktop or mobile.
 - **Backup and restore:** export the complete workspace as JSON and import it with reference and hierarchy validation.
 

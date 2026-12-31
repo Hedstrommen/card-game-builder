@@ -1201,3 +1201,112 @@
   font-size: 9px;
   line-height: 1.5;
 }
+
+.create-card-dialog__mobile-view-toggle {
+  display: none;
+}
+
+.create-card-dialog__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 24px;
+}
+
+.create-card-dialog__form {
+  min-width: 0;
+  gap: 20px;
+}
+
+.create-card-dialog__section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.create-card-dialog__section h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.create-card-dialog__preview {
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  padding: 18px;
+  background: #f5f6fa;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.create-card-dialog__preview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.create-card-dialog__preview-header strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+}
+
+.create-card-dialog__preview-header p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.create-card-dialog__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 7px;
+  color: #27876f;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #e9f7f1;
+  border-radius: 6px;
+}
+
+.create-card-dialog__live-badge > span {
+  width: 6px;
+  height: 6px;
+  background: #39a483;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(57, 164, 131, 0.12);
+}
+
+.create-card-dialog__preview-card {
+  width: min(100%, 320px);
+  margin: 0 auto;
+}
+
+.create-card-dialog__preview-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+}
+
+.create-card-dialog__preview-note svg {
+  margin-top: 1px;
+}
+
+.create-card-dialog__preview-empty {
+  margin: 0;
+  padding: 30px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}

@@ -934,6 +934,7 @@ svg {
 
 .modal--small { width: min(100%, 440px); }
 .modal--large { width: min(100%, 720px); }
+.modal--wide { width: min(100%, 1080px); }
 
 @keyframes modal-enter {
   from { opacity: 0; transform: translateY(8px) scale(0.99); }
