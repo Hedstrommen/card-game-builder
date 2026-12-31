@@ -4,6 +4,9 @@ import App from './App';
 import { createApplication } from './composition';
 import { Brand } from './presentation/components/Brand';
 import './presentation/styles/global.css';
+import './presentation/styles/card.css';
+import './presentation/styles/pages.css';
+import './presentation/styles/responsive.css';
 
 async function bootstrapApplication() {
   const rootElement = document.getElementById('root');

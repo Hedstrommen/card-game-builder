@@ -1,7 +1,3 @@
-@import './card.css';
-@import './pages.css';
-@import './responsive.css';
-
 :root {
   font-family: 'DM Sans', sans-serif;
   color: #252832;
@@ -412,9 +408,9 @@ svg {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 40px;
-  padding: 9px 15px;
-  font-size: 12px;
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
@@ -559,7 +555,7 @@ svg {
 .editor-section .panel__header p {
   margin-bottom: 0;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -595,7 +591,7 @@ svg {
 .form-field > label,
 .form-fieldset legend {
   color: var(--text-soft);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -608,7 +604,7 @@ svg {
   min-width: 0;
   padding: 10px 11px;
   color: var(--text);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   background: #ffffff;
   border: 1px solid #dfe3e9;
@@ -654,7 +650,7 @@ svg {
 
 .field-hint {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.45;
 }
 
@@ -693,7 +689,7 @@ svg {
   gap: 8px;
   min-width: 0;
   color: var(--text-soft);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -800,7 +796,7 @@ svg {
 }
 
 .editor-section {
-  padding: 20px;
+  padding: 24px;
 }
 
 .editor-section > .panel__header {
