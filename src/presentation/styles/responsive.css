@@ -101,6 +101,11 @@
 }
 
 @media (max-width: 900px) {
+  .create-card-dialog__layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 18px;
+  }
+
   .editor-layout,
   .template-editor-layout {
     grid-template-columns: 1fr;
@@ -399,6 +404,52 @@
   .danger-zone {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .create-card-dialog__mobile-view-toggle {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .create-card-dialog__mobile-view-toggle > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 9px 12px;
+    color: var(--text-soft);
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+
+  .create-card-dialog__mobile-view-toggle > button.is-active {
+    color: var(--primary-dark);
+    background: var(--primary-soft);
+    border-color: #cfc9f3;
+  }
+
+  .create-card-dialog__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .create-card-dialog__layout--details .create-card-dialog__preview,
+  .create-card-dialog__layout--preview .create-card-dialog__form {
+    display: none;
+  }
+
+  .create-card-dialog__preview {
+    position: static;
+    padding: 16px;
+  }
+
+  .create-card-dialog__preview-card {
+    width: min(100%, 320px);
   }
 
   .modal-backdrop {
